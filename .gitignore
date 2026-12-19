@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+mlruns/
+mlflow.db
+data/*.db
+data/*.json
+*.egg-info/
+frontend/node_modules/
+frontend/dist/
+.env

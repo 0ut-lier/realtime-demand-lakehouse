@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtime-demand-lakehouse"
+version = "0.1.0"
+description = "Real-time retail demand & anomaly streaming lakehouse (Kafka, Spark/Databricks, Snowflake/Postgres, FastAPI, React+TypeScript)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "mlflow-skinny>=2.17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+kafka = [
+    "kafka-python-ng>=2.2.2",
+]
+warehouse = [
+    "psycopg[binary]>=3.2.0",
+    "snowflake-connector-python>=3.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
